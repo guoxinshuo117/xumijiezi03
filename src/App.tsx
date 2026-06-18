@@ -25,6 +25,8 @@ const chapters = [
     title: '银河展厅',
     eyebrow: 'The Celestial Hall',
     icon: Sparkles,
+    image: `${ASSET_BASE}assets/generated/chapter-galaxy-hall.png`,
+    alt: '明亮银河穹顶下的浪漫美术馆展厅',
     line: '我们沉入星光编织的寂静，像海在穹顶之下重新学会发光。',
   },
   {
@@ -32,6 +34,8 @@ const chapters = [
     title: '月夜拱廊',
     eyebrow: 'Moonlit Arcade',
     icon: Moon,
+    image: `${ASSET_BASE}assets/generated/chapter-moon-arcade.png`,
+    alt: '月光穿过拱廊洒向银蓝色海面',
     line: '每一道拱形都收容一粒失重的比喻，影子也开始思慕月光。',
   },
   {
@@ -39,6 +43,8 @@ const chapters = [
     title: '潮汐星图',
     eyebrow: 'Tidal Atlas',
     icon: Compass,
+    image: `${ASSET_BASE}assets/generated/chapter-tidal-atlas.png`,
+    alt: '玫瑰金星图与月光海面相互映照',
     line: '星座不再指向远方，它们俯身校准海的呼吸与人的心跳。',
   },
   {
@@ -46,6 +52,8 @@ const chapters = [
     title: '窗外海面',
     eyebrow: 'Sea Beyond Glass',
     icon: Waves,
+    image: `${ASSET_BASE}assets/generated/chapter-sea-window.png`,
+    alt: '拱窗外明亮而浪漫的月夜海面',
     line: '窗只是一层更薄的天空，海从缝隙渗入未言明的暮色。',
   },
 ]
@@ -61,10 +69,10 @@ function StarField() {
     if (!context) return
 
     let animationFrame = 0
-    const stars = Array.from({ length: 96 }, (_, index) => ({
+    const stars = Array.from({ length: 118 }, (_, index) => ({
       x: (index * 137.5) % 1,
       y: (index * 61.7) % 1,
-      r: 0.4 + ((index * 19) % 8) / 10,
+      r: 0.45 + ((index * 19) % 8) / 10,
       phase: index * 0.42,
       speed: 0.00018 + (index % 7) * 0.000035,
     }))
@@ -83,20 +91,20 @@ function StarField() {
       context.clearRect(0, 0, width, height)
 
       const glow = context.createRadialGradient(
-        width * 0.54,
-        height * 0.46,
+        width * 0.5,
+        height * 0.42,
         0,
-        width * 0.54,
-        height * 0.46,
-        Math.max(width, height) * 0.66,
+        width * 0.5,
+        height * 0.42,
+        Math.max(width, height) * 0.72,
       )
-      glow.addColorStop(0, 'rgba(201, 231, 235, 0.15)')
-      glow.addColorStop(0.45, 'rgba(82, 136, 143, 0.08)')
+      glow.addColorStop(0, 'rgba(255, 234, 193, 0.2)')
+      glow.addColorStop(0.38, 'rgba(201, 231, 235, 0.14)')
       glow.addColorStop(1, 'rgba(3, 8, 15, 0)')
       context.fillStyle = glow
       context.fillRect(0, 0, width, height)
 
-      context.strokeStyle = 'rgba(222, 201, 151, 0.18)'
+      context.strokeStyle = 'rgba(235, 202, 155, 0.24)'
       context.lineWidth = 1
       for (let i = 0; i < stars.length - 1; i += 8) {
         const a = stars[i]
@@ -109,9 +117,9 @@ function StarField() {
 
       stars.forEach((star) => {
         star.x = (star.x + star.speed) % 1
-        const opacity = 0.38 + Math.sin(time * 0.0014 + star.phase) * 0.32
+        const opacity = 0.46 + Math.sin(time * 0.0014 + star.phase) * 0.36
         context.beginPath()
-        context.fillStyle = `rgba(239, 244, 232, ${opacity})`
+        context.fillStyle = `rgba(255, 248, 225, ${opacity})`
         context.arc(star.x * width, star.y * height, star.r, 0, Math.PI * 2)
         context.fill()
       })
@@ -211,7 +219,7 @@ function App() {
     if (!video) return
 
     if (video.paused) {
-      void video.play()
+      void video.play().catch(() => undefined)
       setVideoPaused(false)
     } else {
       video.pause()
@@ -255,7 +263,7 @@ function App() {
         <motion.div className="hero-copy" style={{ y: heroLift, opacity: titleFade }}>
           <p className="kicker">Romantic Digital Exhibition</p>
           <h1>星辰大海</h1>
-          <p className="hero-line">在虚拟的尽头，遇见更深的真实。</p>
+          <p className="hero-line">在月光铺开的展厅里，把海和星辰都献给浪漫。</p>
           <p className="hero-note">
             月夜的展厅向海敞开，银河在穹顶缓慢流动。请把时间放轻，
             让一切未说出口的事物，先成为光。
@@ -281,11 +289,11 @@ function App() {
       <section className="intro-band" aria-label="展览序言">
         <div>
           <p className="section-kicker">Curatorial Note</p>
-          <h2>一座建在潮汐与星光之间的展厅</h2>
+          <h2>一座建在潮汐、月光与星图之间的展厅</h2>
         </div>
         <p>
           这里没有急促的叙事。海面负责呼吸，穹顶负责记忆，光穿过拱廊，
-          把每一个观看的人轻轻安放在宇宙的边缘。
+          把每一个观看的人轻轻安放在宇宙最温柔的边缘。
         </p>
       </section>
 
@@ -301,11 +309,16 @@ function App() {
               viewport={{ once: true, margin: '-12% 0px' }}
               transition={{ duration: 0.7, delay: index * 0.06 }}
             >
-              <div className="chapter-index">{chapter.index}</div>
-              <Icon className="chapter-icon" size={24} aria-hidden="true" />
-              <p>{chapter.eyebrow}</p>
-              <h3>{chapter.title}</h3>
-              <blockquote>{chapter.line}</blockquote>
+              <div className="chapter-media">
+                <img src={chapter.image} alt={chapter.alt} />
+              </div>
+              <div className="chapter-copy">
+                <div className="chapter-index">{chapter.index}</div>
+                <Icon className="chapter-icon" size={24} aria-hidden="true" />
+                <p>{chapter.eyebrow}</p>
+                <h3>{chapter.title}</h3>
+                <blockquote>{chapter.line}</blockquote>
+              </div>
             </motion.article>
           )
         })}
@@ -329,9 +342,9 @@ function App() {
             而是世界为浪漫保留下来的慢速度。
           </p>
           <div className="metadata-row">
-            <span>00:47 moon tide</span>
-            <span>silver fresco</span>
-            <span>silent ocean</span>
+            <span>moon tide</span>
+            <span>rose gold atlas</span>
+            <span>silver ocean</span>
           </div>
         </div>
       </section>
@@ -351,4 +364,3 @@ function App() {
 }
 
 export default App
-

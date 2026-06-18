@@ -11,3 +11,8 @@
 ## Assets
 
 Generated media lives in `public/assets/generated/` and is referenced through Vite `BASE_URL` so the site works under GitHub Pages at `/xumijiezi03/`.
+
+## GitHub Pages
+
+This repository deploys with GitHub Actions. On a new repository, enable Pages first: Settings -> Pages -> Build and deployment -> Source: GitHub Actions. The workflow uses current Node 24-compatible Pages actions.
+
